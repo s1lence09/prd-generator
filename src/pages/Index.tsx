@@ -128,10 +128,14 @@ const Index = () => {
               </QuestionnaireModal>
               <Button 
                 variant="outline" 
-                className="text-lg px-8 py-6 h-auto flex items-center gap-2"
+                className="text-lg px-8 py-6 h-auto"
+                onClick={() => {
+                  document.getElementById('demo-prd')?.scrollIntoView({ 
+                    behavior: 'smooth' 
+                  });
+                }}
               >
                 View sample PRD
-                <ExternalLink className="w-4 h-4" />
               </Button>
             </div>
           </div>
