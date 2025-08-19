@@ -7,30 +7,60 @@ const plans = [
   {
     name: "Free",
     price: "Free",
-    period: "forever",
-    description: "Perfect for trying out the platform",
+    period: "— forever",
+    description: "Perfect for trying the platform",
     features: [
-      "1 sample PRD per month",
+      "1 sample PRD per month (manual/template)",
       "1 starter template",
-      "Basic AI prompts",
+      "Basic AI prompts (exportable)",
       "Community support"
     ],
-    cta: "Get Started",
+    cta: "Get Started (Free)",
     variant: "secondary" as const
   },
   {
-    name: "3-Month Pack",
-    price: "$25",
-    period: "for 3 months",
-    description: "Best for getting your first apps built",
+    name: "Starter",
+    price: "$5",
+    period: "/ month (₹399 / month)",
+    description: "Great for solo makers testing multiple ideas",
     features: [
-      "Unlimited PRDs",
-      "All starter templates",
-      "Premium AI prompts",
-      "Priority email support",
-      "No auto-renewal"
+      "Up to 10 projects / month",
+      "3 starter templates",
+      "~2,000 monthly credits (enough for several PRDs)",
+      "Export prompts for multiple AI tools (e.g., Lovable, Bolt, Copilot, etc.)",
+      "Email + community support"
     ],
-    cta: "Get 3-Month Pack",
+    cta: "Start Starter — $5/mo",
+    variant: "secondary" as const
+  },
+  {
+    name: "Pro",
+    price: "$15",
+    period: "/ month (₹1,499 / month)",
+    description: "For serious builders who iterate fast",
+    features: [
+      "Up to 50 projects / month",
+      "10 starter templates + premium templates",
+      "~8,000 monthly credits",
+      "Team invite (2 seats) + priority support",
+      "One-click starter repo download / advanced exports"
+    ],
+    cta: "Start Pro — $15/mo",
+    variant: "secondary" as const
+  },
+  {
+    name: "Launch — 3-Month Founder Pack",
+    price: "$25",
+    period: "(one-time, no auto-renew)",
+    description: "Best for getting your first apps built quickly",
+    features: [
+      "90 days access",
+      "Up to 15 PRDs total across 90 days (or equivalent credits)",
+      "All starter templates included",
+      "Premium AI prompts & priority email support",
+      "One-time payment — no auto-renew / ideal for early adopters"
+    ],
+    cta: "Get 3-Month Pack — $25",
     variant: "primary" as const,
     popular: true
   }
@@ -39,7 +69,7 @@ const plans = [
 export const PricingTeaser: React.FC = () => {
   return (
     <section className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4">Simple, transparent pricing</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -47,7 +77,7 @@ export const PricingTeaser: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <Card 
               key={plan.name}
@@ -58,7 +88,7 @@ export const PricingTeaser: React.FC = () => {
               {plan.popular && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent-cyan text-black px-4 py-1 rounded-full text-sm font-bold flex items-center gap-1">
                   <Star className="w-4 h-4" />
-                  Most Popular
+                  Most Popular / Launch Special
                 </div>
               )}
 
@@ -88,9 +118,9 @@ export const PricingTeaser: React.FC = () => {
                 {plan.cta}
               </Button>
 
-              {plan.name === "3-Month Pack" && (
+              {plan.name === "Launch — 3-Month Founder Pack" && (
                 <p className="text-xs text-center text-muted-foreground mt-4">
-                  No auto-renew for pre-sales • One-time payment
+                  No auto-renew for pre-sales — one one-time payment. Pack gives a generous allowance to build and iterate.
                 </p>
               )}
             </Card>

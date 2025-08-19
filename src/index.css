@@ -125,6 +125,7 @@
     @apply bg-background text-foreground font-sans;
     background: var(--gradient-hero);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   /* Neural Core Animation Keyframes */
